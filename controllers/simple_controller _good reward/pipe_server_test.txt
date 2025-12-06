@@ -1,0 +1,23 @@
+import win32pipe, win32file, pywintypes, time, json
+
+PIPE = r"\\.\pipe\webots_state1"
+
+print("[SERVER] Creating pipe...")
+h = win32pipe.CreateNamedPipe(
+    PIPE,
+    win32pipe.PIPE_ACCESS_INBOUND,
+    win32pipe.PIPE_TYPE_MESSAGE | win32pipe.PIPE_WAIT,
+    1, 65536, 65536, 0, None
+)
+
+print("[SERVER] Waiting for client...")
+win32pipe.ConnectNamedPipe(h, None)
+print("[SERVER] Client connected!")
+
+while True:
+    try:
+        _, data = win32file.ReadFile(h, 65536)
+        print("[SERVER] Received:", data)
+    except Exception as e:
+        print("ERR:", e)
+        time.sleep(0.2)

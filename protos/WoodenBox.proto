@@ -1,0 +1,85 @@
+#VRML_SIM R2025a utf8
+# Fixed WoodenBox: offline textures + no mass clamping
+# ArUco as baseColorMap
+
+PROTO WoodenBox [
+  field SFVec3f    translation         0 0 0.3
+  field SFRotation rotation            0 0 1 0
+  field SFString   name                "wooden box"
+  field SFVec3f    size                0.6 0.6 0.6
+  field SFFloat    mass                0.12
+  field MFNode     immersionProperties []
+  field SFBool     locked              FALSE
+]
+{
+%<
+  // Clamp size to safe range
+  let size = fields.size.value;
+  let max_size = 3;
+  let min_size = 0.01;
+
+  size.x = Math.min(Math.max(size.x, min_size), max_size);
+  size.y = Math.min(Math.max(size.y, min_size), max_size);
+  size.z = Math.min(Math.max(size.z, min_size), max_size);
+
+  // Mass (no warnings, no clamping)
+  let mass = fields.mass.value;
+  let volume = size.x * size.y * size.z;
+  let density = 300; // wood density fallback if mass=0
+  if (mass <= 0)
+    mass = volume * density;
+>%  
+
+Solid {
+  translation IS translation
+  rotation IS rotation
+  name IS name
+  model "wooden_box"
+
+  children [
+    DEF BOX_SHAPE Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture {
+          url [
+            "textures/aruco.png"
+          ]
+        }
+
+        roughnessMap ImageTexture {
+          url [
+            "textures/wooden_box_roughness.jpg"
+          ]
+        }
+
+        normalMap ImageTexture {
+          url [
+            "textures/wooden_box_normal.jpg"
+          ]
+        }
+
+        occlusionMap ImageTexture {
+          url [
+            "textures/wooden_box_occlusion.jpg"
+          ]
+        }
+
+        metalness 0
+      }
+
+      geometry Box {
+        size %<= size.x >% %<= size.y >% %<= size.z >%
+      }
+    }
+  ]
+
+  boundingObject USE BOX_SHAPE
+
+  physics Physics {
+    density -1            # use explicit mass
+    mass %<= mass >%
+  }
+
+  immersionProperties IS immersionProperties
+  locked IS locked
+}
+}

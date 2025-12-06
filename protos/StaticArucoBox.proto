@@ -1,0 +1,38 @@
+#VRML_SIM R2025a utf8
+# Static ArUco box that never moves. Scaling only.
+
+PROTO StaticArucoBox [
+  field SFVec3f translation 0 0 0.03
+  field SFRotation rotation 0 0 1 0
+  field SFVec3f size 0.04 0.04 0.05   # dynamically resizable
+  field SFString name "static aruco box"
+]
+{
+Solid {
+  translation IS translation
+  rotation IS rotation
+  name IS name
+  model "static_aruco_box"
+
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture {
+          url [
+            "textures/aruco.png"
+          ]
+        }
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size IS size
+      }
+    }
+  ]
+
+  # STATIC — NO PHYSICS, NO COLLISIONS, NO RESPWAN JITTER
+  physics NULL
+  boundingObject NULL
+}
+}

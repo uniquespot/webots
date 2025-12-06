@@ -1,0 +1,36 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "../protos/Crazyflie.proto"
+EXTERNPROTO "../protos/StaticArucoBox.proto"
+
+WorldInfo {
+}
+Viewpoint {
+  orientation 0.3848256557791962 0.03859017525611169 -0.9221822016433706 3.0797623850088924
+  position 1.262474085725079 0.6130466993779082 1.5170300183838574
+}
+
+TexturedBackground {
+  texture "noon_sunny_garden"
+}
+RectangleArena {
+  floorSize 100 100
+  floorTileSize 200 200
+}
+DEF BOX StaticArucoBox {
+  translation -3.1e-07 -0.0002 0.05
+  size 0.1 0.1 0.01
+}
+DEF DRONE Crazyflie {
+  translation 0 0 0
+  rotation -2.8396088777767824e-08 -2.918416445287618e-06 -0.9999999999957412 0.00016465753734604268
+  controller "hrl_actuator"
+  supervisor TRUE
+  extensionSlot [
+    Emitter {
+    }
+  ]
+}
